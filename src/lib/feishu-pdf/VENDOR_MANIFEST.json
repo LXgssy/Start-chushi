@@ -1,0 +1,276 @@
+{
+  "project": "飞鼠格式转换 (FlyingMouse Format)",
+  "author": "牢蜂 LaoFeng",
+  "upstream": "https://github.com/LaoFeng-mouse/flyingmouse-format",
+  "commit": "f7d9eab18e91848f9740261d348717bae3f40c21",
+  "upstreamVersion": "0.8.4",
+  "licence": "飞鼠格式转换（作者：牢蜂 LaoFeng）非商业许可：允许非商用学习与个人使用，须显著署名；禁止商用、套壳、倒卖。见 THIRD_PARTY_NOTICES.md。",
+  "policy": "vendor/ 下所有文件与上游 commit 逐字节一致，禁止本地修改；宿主差异一律写在 host/ 适配层。修改请改 scripts/feishu-vendor.py 的清单并重新入库。",
+  "hostReplaced": [
+    {
+      "upstream": "config.js",
+      "host": "host/config.js"
+    },
+    {
+      "upstream": "logger.js",
+      "host": "host/logger.js"
+    },
+    {
+      "upstream": "pdfjs.js",
+      "host": "host/pdfjs.js"
+    },
+    {
+      "upstream": "package.json",
+      "host": "host/feishu-package-json.js",
+      "requiredBy": [
+        "pdf-structure-engine.js"
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "upstream": "design-export.js",
+      "reason": "设计稿导出（image.js 的 ICO 分支才引用）"
+    },
+    {
+      "upstream": "markdown-document.js",
+      "reason": "Markdown 文档（text-docx.js 依赖）"
+    },
+    {
+      "upstream": "office-convert.js",
+      "reason": "LibreOffice 转换（浏览器无 LibreOffice）"
+    },
+    {
+      "upstream": "office-readiness.js",
+      "reason": "Electron 桌面端 LibreOffice 就绪状态（仅 config.js 引用，已由 host/config.js 替代）"
+    },
+    {
+      "upstream": "text-conversion.js",
+      "reason": "文本转换（text-docx.js 依赖）"
+    },
+    {
+      "upstream": "text-docx.js",
+      "reason": "文本→docx（仅 image.js 图片 OCR→docx 分支引用）"
+    },
+    {
+      "upstream": "text-encoding.js",
+      "reason": "文本编码探测（text-docx.js 依赖）"
+    }
+  ],
+  "entries": [
+    "pdf.js",
+    "image.js"
+  ],
+  "files": [
+    {
+      "path": "bmp-input.js",
+      "sha256": "4b974c765645d564601f4ac761b9c35ad0096190b05a01b6b1d350e6b76c0b27",
+      "bytes": 6469,
+      "lines": 162
+    },
+    {
+      "path": "bmp-output.js",
+      "sha256": "78d1889e9d14d9488b8cfd2aa69ce3a84ce83a092377ef6c5b99c2857719f691",
+      "bytes": 2698,
+      "lines": 60
+    },
+    {
+      "path": "conversion-cancellation.js",
+      "sha256": "30b8d0063b174077067bab61d80d4bb67a85d7a4ee285c0ad3292fed72976f67",
+      "bytes": 500,
+      "lines": 16
+    },
+    {
+      "path": "conversion-progress.js",
+      "sha256": "79be7a18b71ca5f0c0680b01633d0ee5208b693d5fe52ffdf21b20871fb8bae6",
+      "bytes": 7298,
+      "lines": 148
+    },
+    {
+      "path": "ico-format.js",
+      "sha256": "9f3deef94e7cee3c7213c822d9cf822baebc7a3d84e8c8460fb650cff42416c0",
+      "bytes": 10947,
+      "lines": 238
+    },
+    {
+      "path": "image-conversion.js",
+      "sha256": "17975bb841d9cca0ac0f1482825833a2357826bf9956fc93320e7e4801600aee",
+      "bytes": 4080,
+      "lines": 110
+    },
+    {
+      "path": "image.js",
+      "sha256": "a82ce77f6ad375d963a4fa1ecc9a013c886a6954fac109aaa926bee99bda3d15",
+      "bytes": 25187,
+      "lines": 562
+    },
+    {
+      "path": "ocr.js",
+      "sha256": "01ddc01996c1e77f78b5124b73eaad8212359eba202b2865f5775bfa6971408f",
+      "bytes": 19314,
+      "lines": 383
+    },
+    {
+      "path": "office-quality.js",
+      "sha256": "f8ef62484a2d2e536fb69e170ccdc4c570c3dcad115f39b53cd27d529bbc276f",
+      "bytes": 5348,
+      "lines": 152
+    },
+    {
+      "path": "office-runtime.js",
+      "sha256": "b82fa1fcdc2933ab571ce1b179e742459043c41ec225e426fee5957a3358d4e4",
+      "bytes": 2470,
+      "lines": 49
+    },
+    {
+      "path": "owned-tasks.js",
+      "sha256": "4fdff1b66ac2d15acbfff8e6291add405a6bcb4470b5c419421249d420b2077d",
+      "bytes": 3708,
+      "lines": 86
+    },
+    {
+      "path": "pdf-classifier.js",
+      "sha256": "2e8e9eb016bcb813901450e46629bf8bc0315d659ec1e370dcbec2c244a08e46",
+      "bytes": 14577,
+      "lines": 406
+    },
+    {
+      "path": "pdf-inline-image-docx.js",
+      "sha256": "6a2e31f734b3700bb60192f68e717bb0d19d014d3f5dd1919ca3f06baac71eaf",
+      "bytes": 32393,
+      "lines": 488
+    },
+    {
+      "path": "pdf-inline-text-style.js",
+      "sha256": "1363547db1b89499fa2929fdfa97ac73033cfbafc733a22532e648ab59e3f005",
+      "bytes": 2477,
+      "lines": 49
+    },
+    {
+      "path": "pdf-input.js",
+      "sha256": "800ca27bd2283e2e16a53f36799d66f1f34deab946f0b6f853d8c8fdc06b0773",
+      "bytes": 1465,
+      "lines": 31
+    },
+    {
+      "path": "pdf-native-illustrations.js",
+      "sha256": "16ab50892ca7f97e5cb0095774a04e2c6331997d2cbbb26383833c508ca108cb",
+      "bytes": 17956,
+      "lines": 319
+    },
+    {
+      "path": "pdf-native-math.js",
+      "sha256": "a71e0116d034abc4f71ec9f02127988b447f1a8bbb70923b7dda32a50520357d",
+      "bytes": 23109,
+      "lines": 346
+    },
+    {
+      "path": "pdf-ocr-regions.js",
+      "sha256": "68c0d65afd178f201c1e775ca437c8b4bb95461edb2244ce440300ffbe58a425",
+      "bytes": 6262,
+      "lines": 103
+    },
+    {
+      "path": "pdf-office-docx.js",
+      "sha256": "36965d39b76c24112f72069f12f4e601499430793b76bb17974ae6be7dbdd576",
+      "bytes": 28995,
+      "lines": 722
+    },
+    {
+      "path": "pdf-office-xlsx.js",
+      "sha256": "a9b56f4bbb586ec5a0f34126d2abaa691d7a7dd03106343b0376e0e68f9537a1",
+      "bytes": 61094,
+      "lines": 1256
+    },
+    {
+      "path": "pdf-render-workspace.js",
+      "sha256": "9951e3295e519973c36e55955f4486d2fc8bbeba88ef468e1ba7993e9133ac9d",
+      "bytes": 1732,
+      "lines": 42
+    },
+    {
+      "path": "pdf-scan-columns.js",
+      "sha256": "68423c70babe6804b1f661e4bc0c43fa7528c5bc49d8759eda0d41c806b1fcb9",
+      "bytes": 21160,
+      "lines": 348
+    },
+    {
+      "path": "pdf-structure-contract.js",
+      "sha256": "3c4103cf2691c8897c8cc7fca7a4bc46645a020781da3043a19f8e448ad2ed64",
+      "bytes": 16186,
+      "lines": 415
+    },
+    {
+      "path": "pdf-structure-engine.js",
+      "sha256": "f254a61713f22eefc19ceb45326664ccff2aec9c00376e6c7473b7b09c814910",
+      "bytes": 28813,
+      "lines": 538
+    },
+    {
+      "path": "pdf-structure-score.js",
+      "sha256": "539da90c7fb78578fcdf3fcd6dde79275a39be02c6cee0f734fb6a40f587cdb7",
+      "bytes": 17916,
+      "lines": 427
+    },
+    {
+      "path": "pdf-table-extractor.js",
+      "sha256": "680a25a25b99640c2271399c4fcdc386becfcf9135352c529833f77921fe4bfa",
+      "bytes": 49848,
+      "lines": 1007
+    },
+    {
+      "path": "pdf-table-runtime.js",
+      "sha256": "680acd3f0e3e6fa8a410922a7aa31c8c4ee1b958786a598662df5f79353233b9",
+      "bytes": 15672,
+      "lines": 340
+    },
+    {
+      "path": "pdf-table.js",
+      "sha256": "a5b5728474b2c659e1ac4fe2336738fdf83612ac0cf66dcc6a46dfc1f1534448",
+      "bytes": 46134,
+      "lines": 858
+    },
+    {
+      "path": "pdf-text-render-style.js",
+      "sha256": "bc315b7240683a1c243a889531dd0678fbac1721ac7b5701d894ffcfeaaeaa41",
+      "bytes": 4045,
+      "lines": 86
+    },
+    {
+      "path": "pdf.js",
+      "sha256": "fb78756e1b0d2092a290e9507ea454287ee9bdd494c507e1bd9a04bebca34997",
+      "bytes": 102831,
+      "lines": 1949
+    },
+    {
+      "path": "resource-policy.js",
+      "sha256": "dde3ee42b661c3d21ae3a5fc8d7b0c2d775561467ac2378c7c78d0feb56139da",
+      "bytes": 9282,
+      "lines": 205
+    },
+    {
+      "path": "utils.js",
+      "sha256": "ee4bb626fcc17ff82b7fdad1498278416546918e2e1ad648a917d1f4ad228e89",
+      "bytes": 19355,
+      "lines": 499
+    },
+    {
+      "path": "xlsx-normal-font.js",
+      "sha256": "244e87e363c74acc592300ce8b7298dfaab0d548938536971b635b74873c9c03",
+      "bytes": 6737,
+      "lines": 140
+    },
+    {
+      "path": "xml-json.js",
+      "sha256": "7d019d7db976a0159ea98e8540aa87d66032624f33419d74c78b2ab668303e38",
+      "bytes": 5828,
+      "lines": 174
+    },
+    {
+      "path": "zip-util.js",
+      "sha256": "40f11153db17e9b77713bba9e8e9b138d469b6b3c538595bd9259339119df6b8",
+      "bytes": 4883,
+      "lines": 138
+    }
+  ]
+}

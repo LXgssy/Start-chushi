@@ -1,0 +1,8 @@
+{
+  "generatedBy": "scripts/build-feishu-pdf-bundle.mjs",
+  "entry": "src/lib/feishu-pdf/host/entry.js",
+  "output": "src/lib/feishu-pdf/feishu-pdf.bundle.js",
+  "bytes": 3130259,
+  "sha256": "46b9fcb41695a61c7c5466b535fddb56b691434f82a593d39eaed8fb5fa5c254",
+  "esbuild": "0.28.2"
+}

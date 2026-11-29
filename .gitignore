@@ -103,3 +103,6 @@ scripts/ci-status-*
 
 # release pull-back stray
 /rel.zip
+
+# feishu pdf node test bundle
+/.feishu-test/

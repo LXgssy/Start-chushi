@@ -1,5 +1,25 @@
 # 第三方组件致谢与许可（THIRD PARTY NOTICES）
 
+## 飞鼠格式转换 PDF 域（v8.7.178 起，PDF 工具箱的转换引擎）
+
+| 组件 | 用途 | 许可 | 来源 |
+| --- | --- | --- | --- |
+| 飞鼠格式转换（flyingmouse-format）v0.8.4 @ f7d9eab | PDF 工具箱全部转换功能的实现（PDF→Word/Excel/文本/网页/Markdown/图片、拆分/加密/解密/合并、图片→PDF、OCR 链路），源码原样移植于 `src/lib/feishu-pdf/vendor/`，宿主适配层见 `host/` | 非商业许可（允许非商用学习与个人使用，须显著署名；禁止商用、套壳、倒卖） | github.com/LaoFeng-mouse/flyingmouse-format（作者：牢蜂 LaoFeng） |
+
+随包分发的引擎组件（飞鼠 PDF 域运行所依赖）：
+
+| 组件 | 用途 | 许可 |
+| --- | --- | --- |
+| pdfjs-dist 6.5.438 | PDF 解析/渲染/文本提取（页面逻辑 + `/pdfjs/` worker、CMap、标准字体、wasm） | Apache-2.0 |
+| tesseract.js 7.0.0 + tesseract.js-core | OCR 引擎（`/ocr/` worker 与 SIMD-LSTM WASM 核心） | Apache-2.0 |
+| @tesseract.js-data 语言包 | chi_sim / eng（4.0.0_best_int）首次使用经 jsdelivr CDN 拉取并 IndexedDB 缓存 | Apache-2.0 |
+| @cantoo/pdf-lib | PDF 拆分回退 / 加密（AES-256）/ 解密 | MIT（cantoo fork） |
+| yazl / yauzl | zip 打包与读取 | MIT |
+| exceljs | PDF→Excel 工作簿写入 | MIT |
+| docx | PDF→Word 文档写入 | MIT |
+| fast-xml-parser / fflate / readable-stream / buffer | xlsx 解析、压缩、流与 Buffer 垫片 | MIT / 0BSD 系 |
+
+
 「初始」(Start-chushi) 是开源非商用项目。本文件列出随扩展分发或运行时调用的
 第三方组件与其许可。对各组件原作者的劳动，我们深表感谢。
 

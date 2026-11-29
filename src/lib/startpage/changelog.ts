@@ -22,6 +22,19 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
     {
+    version: "8.7.178",
+    date: "2026-11-29",
+    title: "PDF 工具箱换装飞鼠格式转换引擎；辉光模式恢复整面极光",
+    channel: "shell",
+    highlights: [
+      "PDF 工具箱整体换用飞鼠格式转换（牢蜂 LaoFeng）的原版转换代码：转 Word / Excel / 提取文本 / 网页 / Markdown 的还原口径与桌面端一致，旧的自研转换链路全部退役",
+      "PDF 拆分 / 加密 / 解密 / 合并 / 图片转 PDF 与飞鼠桌面端同口径：拆分命名逐页 page-001.pdf、每 N 页一组 page-001-003.pdf，页图带源文件名，加密为 AES-256",
+      "扫描件自动 OCR：无文字层的页面走 tesseract 识别，语言包首次约 4.7 MB 下载后离线缓存",
+      "Word / PPT / Excel 转 PDF 需要桌面版 LibreOffice，浏览器扩展无法运行，本版起不再提供；PDF 转 PPT 同步移除",
+      "辉光模式恢复 8.7.171 之前的整面极光效果（模糊半径 96px 连续光斑，不再是一格一格的方块）",
+    ],
+  },
+    {
     version: "8.7.177",
     date: "2026-11-29",
     title: "启动提速：新标签页首屏主线程工作量减半，观感不变",
