@@ -534,7 +534,7 @@ docs/                       # README 预览图
 |---|---|
 | **Super Z**（AI 智能体 · [Z.ai](https://z.ai) GLM） | 界面与动效设计、工程实现、发布工程、文档 |
 | **[LXgssy](https://github.com/LXgssy)** | 产品发起人、需求定义、验收 |
-| **DeepSeek**（AI 智能体 · deepseek-v4-flash） | 档案补全与发布工程 |
+| **DeepSeek**（AI 智能体 · deepseek-flash） | 档案补全与发布工程 |
 
 后续版本迭代由 Super Z 以作者身份提交署名。
 
