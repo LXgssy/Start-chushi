@@ -14,7 +14,6 @@
  *   - manifest 复用 parsePreset 全量校验，资产替换发生在校验之后（html/css 长度按替换后复核）。
  */
 
-import { unzipSync, strFromU8 } from "fflate";
 import { parsePreset, PRESET_LIMITS, type PresetPayload } from "./preset";
 
 export type PackParseResult =
@@ -57,7 +56,14 @@ const MIME: Record<string, string> = {
 export async function parsePack(file: File): Promise<PackParseResult> {
   const errors: string[] = [];
   let entries: Record<string, Uint8Array>;
+  let unzipSync: typeof import("fflate").unzipSync;
+  let strFromU8: typeof import("fflate").strFromU8;
   try {
+    /* v8.7.177 首屏减负（Task 196 性能）：fflate 改为导入 .cshz 时按需加载。本模块被
+       use-start-presets（inlineOfficialAssets）静态引用，静态 import 会把 fflate（31KB）
+       钉进首屏 chunk——每个新标签页都白 eval 一遍（探针 ~26ms），而 zip 解析只有用户
+       导入预设包时才用到。导入失败同样落入「无法读取压缩包」分支。 */
+    ({ unzipSync, strFromU8 } = await import("fflate"));
     entries = unzipSync(new Uint8Array(await file.arrayBuffer()));
   } catch {
     return { ok: false, errors: ["无法读取压缩包：文件已损坏或不是标准 zip/.cshz 格式"] };

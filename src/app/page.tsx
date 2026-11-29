@@ -468,27 +468,26 @@ function StartPageView() {
               </section>
             )}
 
-            {/* 抽屉形态布局占位（隐形克隆）：抽屉形态磁贴 portal 到 body 不占主列 →
-                居中列变矮，时钟/搜索整体下移。invisible 克隆常驻补回同高，两种形态
-                时钟/搜索严格同位（切换零位移）。探针以 .cl-layout-ghost 豁免克隆 */}
+            {/* 抽屉形态布局占位（空壳）：抽屉形态磁贴 portal 到 body 不占主列 →
+                居中列变矮，时钟/搜索整体下移。v8.7.39 主列定高律起本区恒高
+                LINKS_ZONE_H，占位只靠这个定高 section 本身。
+                v8.7.177 隐形克隆退役（Task 196 性能）：v8.6.19 起 section 内
+                还挂着一整面 invisible 的 docked 克隆 QuickLinks——定高后它对
+                布局已零贡献，却照常挂载 28+ 枚磁贴（~250 节点、dnd-kit
+                sortable × N、framer 层），且入场三通道（含不可合成的
+                backdrop-filter 凝聚）在隐形墙上逐帧触发主线程样式重算（探针
+                实测每次加载 ~430ms / 76 次重算，占加载期样式重算的九成），
+                letter 模式下还替 28 个 host 白拉一遍站点图标。克隆卸掉后
+                section（.cl-layout-ghost，仍 invisible + 定高 188）原样保留：
+                时钟/搜索严格同位、历史探针的 ghost 存在性/hidden 断言不变。
+                视觉零差异（visibility:hidden 子树从不参与绘制）。探针以
+                .cl-layout-ghost 豁免克隆的约定继续成立（空壳无磁贴可命中）。 */}
             {!sp.layout.hideLinks && linksForm === "drawer" && (
               <section
                 aria-hidden
                 className="cl-layout-ghost invisible mt-[clamp(2rem,8vh,4.5rem)] w-full"
                 style={{ height: LINKS_ZONE_H }}
-              >
-                <QuickLinks
-                  links={sp.links}
-                  setLinks={sp.setLinks}
-                  iconStyle={sp.settings.iconStyle}
-                  folderOpenStyle={sp.settings.folderOpenStyle ?? "morph"}
-                  folderIconStyle={sp.settings.folderIconStyle ?? "grid2"}
-                  columns={sp.layout.linksColumns}
-                  form="docked"
-                  ghost
-                  dockOn={sp.settings.showDock !== false}
-                />
-              </section>
+              />
             )}
           </div>
         </main>

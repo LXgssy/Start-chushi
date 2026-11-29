@@ -275,6 +275,27 @@ function TileIcon({
   bare?: boolean;
 }) {
   const host = hostOf(link.url);
+  /* v8.7.105 自绘图标：仅「自绘图标」风格启用解析。命中注册表 → 内联 SVG 磁贴面
+     （全自绘 path，用户逐轮审阅认可的自绘册 v9，187 站）；未收录 host 或数据块
+     未达（miss）→ 回落站点图标链；loading（数据拉取中）显示字母，不闪 favicon
+     半帧。自绘册是增强而非依赖：fetch 失败永远只是降级，不阻塞磁贴。 */
+  const sd = useSelfdrawIcon(host, iconStyle === "selfdraw");
+  /* v8.7.105 自定义上传图标：用户在编辑弹窗为 host 显式上传的专属图标，
+     优先级高于一切自动解析（自绘册 / favicon 链 / 字母）——显式资产压过
+     自动猜测；与全局 iconStyle 无关（用户指定的就是这枚磁贴的图标）。 */
+  const customIcons = useCustomIcons();
+  const customIcon = host ? customIcons[host] : undefined;
+  /* v8.7.177 图标按需竞速律（Task 196 性能）：站点图标链只在「这枚磁贴可能
+     显示站点图标」时才起跑——favicon 风格，或 selfdraw 风格（未收录 host 要
+     回落站点图标链）；显式上传图标在场时也让路（showFavicon 恒假，拉了也
+     不显示）。此前竞速 effect 只看 host、与 iconStyle 无关：默认的字母风格
+     下每次开页都替全部磁贴（含文件夹迷你格子项）把 6 源链拉一遍——探针
+     实测 28 枚磁贴冷启动 72 个外链请求 / 热启动 36 个，纯网络 + 解码 +
+     localStorage 记忆写入 + 每磁贴一次重渲染，全部落在用户看不见的图上。
+     现在字母风格零请求；切到站点图标风格时 wantFav 翻真，effect 以
+     wantFav 为依赖即刻起跑（竞速链 / 记忆源 / 4s 看门狗语义原样）。 */
+  const wantFav =
+    !!host && !customIcon && (iconStyle === "favicon" || iconStyle === "selfdraw");
   /* v8.7.108 图标双路竞速（用户实测「站点图标大陆网络加载不出来，有没有办法
      快一点」）：旧链逐源串行 onError 回退——某个源挂死（被墙站点直连挂起 /
      黑洞网络）要等浏览器 TCP 超时（十几秒级）才轮到下一源，观感即「加载不出
@@ -291,10 +312,7 @@ function TileIcon({
   });
 
   useEffect(() => {
-    if (!host) {
-      setFav({ url: null, dead: false });
-      return;
-    }
+    if (!host || !wantFav) return;
     let dead = false;
     let settled = false;
     const all = orderedIconSources(host);
@@ -407,22 +425,13 @@ function TileIcon({
       stop();
       offWait?.();
     };
-  }, [host]);
+  }, [host, wantFav]);
 
   const hue = hueOf(host || link.name);
   const ch =
     [...(host || link.name)].find((c) => /[a-z0-9]/i.test(c))?.toUpperCase() ??
     link.name.slice(0, 1);
-  /* v8.7.44 自绘图标：仅「自绘图标」风格启用解析。命中注册表 → 内联 SVG 磁贴面
-     （全自绘 path，用户逐轮审阅认可的自绘册 v9，187 站）；未收录 host 或数据块
-     未达（miss）→ 回落站点图标链；loading（数据拉取中）显示字母，不闪 favicon
-     半帧。自绘册是增强而非依赖：fetch 失败永远只是降级，不阻塞磁贴。 */
-  const sd = useSelfdrawIcon(host, iconStyle === "selfdraw");
-  /* v8.7.105 自定义上传图标：用户在编辑弹窗为 host 显式上传的专属图标，
-     优先级高于一切自动解析（自绘册 / favicon 链 / 字母）——显式资产压过
-     自动猜测；与全局 iconStyle 无关（用户指定的就是这枚磁贴的图标）。 */
-  const customIcons = useCustomIcons();
-  const customIcon = host ? customIcons[host] : undefined;
+  /* sd / customIcon 已上移至竞速 effect 之前声明（v8.7.177 wantFav 门控要用） */
   const showFavicon =
     (iconStyle === "favicon" || (iconStyle === "selfdraw" && sd.state === "miss")) &&
     !customIcon &&
