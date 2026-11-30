@@ -1,3 +1,9 @@
+/* feishu-host polyfill (v8.7.180): pdfjs-dist 6 依赖 Map upsert 与 Promise.try（Chrome 139+），Chromium<139 由这里补齐 */
+if (typeof Map === "function" && !Map.prototype.getOrInsert) { Object.defineProperty(Map.prototype, "getOrInsert", { value: function (key, value) { if (!this.has(key)) this.set(key, value); return this.get(key); }, writable: true, configurable: true, enumerable: false }); }
+if (typeof Map === "function" && !Map.prototype.getOrInsertComputed) { Object.defineProperty(Map.prototype, "getOrInsertComputed", { value: function (key, callback) { if (!this.has(key)) this.set(key, callback(key)); return this.get(key); }, writable: true, configurable: true, enumerable: false }); }
+if (typeof Promise === "function" && typeof Promise.try !== "function") { Object.defineProperty(Promise, "try", { value: function (fn) { var rest = Array.prototype.slice.call(arguments, 1); return new Promise(function (resolve) { resolve(fn.apply(null, rest)); }); }, writable: true, configurable: true, enumerable: false }); }
+if (typeof WeakMap === "function" && !WeakMap.prototype.getOrInsert) { Object.defineProperty(WeakMap.prototype, "getOrInsert", { value: function (key, value) { if (!this.has(key)) this.set(key, value); return this.get(key); }, writable: true, configurable: true, enumerable: false }); }
+if (typeof WeakMap === "function" && !WeakMap.prototype.getOrInsertComputed) { Object.defineProperty(WeakMap.prototype, "getOrInsertComputed", { value: function (key, callback) { if (!this.has(key)) this.set(key, callback(key)); return this.get(key); }, writable: true, configurable: true, enumerable: false }); }
 /**
  * @licstart The following is the entire license notice for the
  * JavaScript code in this page
