@@ -173,7 +173,21 @@ function options(mode) {
     }
   };
   if (node) return { ...base, external: NODE_EXTERNALS, outfile: NODE_OUT, write: false };
-  return { ...base, outfile: BROWSER_OUT, write: false };
+  // v8.7.179：浏览器包改出 IIFE 挂全局（window.FeishuPdf = API）。
+  // 原因：Turbopack 把 3 MB minify 产物包进模块工厂时会在同一作用域注入自己的
+  // helper（let t / var r=Object.create…），与 esbuild 产物的顶层短名撞车，页面抛
+  // 「Identifier 'r' has already been declared」，模块求值失败 → import() 永久
+  // pending → UI 永远停在「加载引擎…」。IIFE 的函数作用域把两层声明隔开，且该
+  // 文件改放 public/ 作为静态资产用 <script> 按需加载（fetch 缓存友好、首屏零
+  // 负担不变），不再进 Turbopack 的打包管线。
+  return {
+    ...base,
+    format: "iife",
+    globalName: "__feishuPdfModule",
+    footer: { js: "globalThis.FeishuPdf = __feishuPdfModule.default;" },
+    outfile: BROWSER_OUT,
+    write: false
+  };
 }
 
 async function build(mode) {
@@ -186,15 +200,21 @@ async function build(mode) {
     console.log(`OK node test bundle -> ${rel(NODE_OUT)} (${(file.contents.length / 1024).toFixed(0)} KB, sha256 ${sha256.slice(0, 12)})`);
   } else {
     writeFileSync(BROWSER_OUT, file.contents);
+    // v8.7.179：IIFE 产物同步落 public/feishu-pdf/（「初始」用 <script> 按需加载的静态资产；
+    // 扩展与云端快照都从站点根取）。src/lib 里的这份留作 Node 差分测试与产物溯源。
+    const publicDir = join(ROOT, "public/feishu-pdf");
+    mkdirSync(publicDir, { recursive: true });
+    writeFileSync(join(publicDir, "feishu-pdf.iife.js"), file.contents);
     writeFileSync(join(LIB, "BUNDLE_MANIFEST.json"), `${JSON.stringify({
       generatedBy: "scripts/build-feishu-pdf-bundle.mjs",
       entry: rel(ENTRY),
       output: rel(BROWSER_OUT),
+      runtimeAsset: "public/feishu-pdf/feishu-pdf.iife.js",
       bytes: file.contents.length,
       sha256,
       esbuild: esbuild.version
     }, null, 2)}\n`);
-    console.log(`OK browser bundle -> ${rel(BROWSER_OUT)} (${(file.contents.length / 1024).toFixed(0)} KB, sha256 ${sha256.slice(0, 12)})`);
+    console.log(`OK browser bundle -> ${rel(BROWSER_OUT)} + public/feishu-pdf/ (${(file.contents.length / 1024).toFixed(0)} KB, sha256 ${sha256.slice(0, 12)})`);
   }
   return result;
 }

@@ -2,7 +2,8 @@
   "generatedBy": "scripts/build-feishu-pdf-bundle.mjs",
   "entry": "src/lib/feishu-pdf/host/entry.js",
   "output": "src/lib/feishu-pdf/feishu-pdf.bundle.js",
-  "bytes": 3130259,
-  "sha256": "46b9fcb41695a61c7c5466b535fddb56b691434f82a593d39eaed8fb5fa5c254",
+  "runtimeAsset": "public/feishu-pdf/feishu-pdf.iife.js",
+  "bytes": 3130396,
+  "sha256": "f1b18362af23552ed0a0a0f13db194b081262ef0f67bed1f53355b0c73619dde",
   "esbuild": "0.28.2"
 }

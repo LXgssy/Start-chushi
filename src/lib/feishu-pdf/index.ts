@@ -92,13 +92,47 @@ export interface FeishuError extends Error {
 
 let loader: Promise<FeishuPdfApi> | null = null;
 
-/** 懒加载飞鼠 PDF bundle（首次调用触发 3.5 MB chunk 下载，之后复用）。 */
+/**
+ * 懒加载飞鼠 PDF bundle。首次调用注入 <script>（约 3 MB 静态资产，浏览器磁盘缓存，
+ * 首屏零负担不变），完成后 API 挂在 globalThis.FeishuPdf 上，之后复用。
+ *
+ * v8.7.179 修复「卡在加载引擎」：此前走 `import("./feishu-pdf.bundle.js")`，让
+ * Turbopack 把 3 MB minify 产物包进模块工厂——Turbopack 在同一作用域注入的 helper
+ * 与 esbuild 产物的顶层短名撞车，页面抛「Identifier 'r' has already been declared」，
+ * 模块求值失败、import() 永久 pending，UI 停在「加载引擎…」且无报错提示。改为
+ * IIFE 静态资产 + <script> 加载后，产物不进打包管线，冲突无从谈起；加载失败会
+ * 真正 reject（清掉 loader，用户重试不再是死路）。
+ */
 export function loadFeishuPdf(): Promise<FeishuPdfApi> {
+  if (typeof globalThis !== "undefined" && (globalThis as unknown as { FeishuPdf?: FeishuPdfApi }).FeishuPdf) {
+    const ready = Promise.resolve((globalThis as unknown as { FeishuPdf: FeishuPdfApi }).FeishuPdf);
+    loader = loader || ready;
+    return ready;
+  }
   if (!loader) {
-    loader = import("./feishu-pdf.bundle.js").then((mod) => {
-      const api = ((mod as unknown as { default?: FeishuPdfApi }).default ?? mod) as FeishuPdfApi;
-      api.configure({ basePath: (process.env.NEXT_PUBLIC_BASE_PATH as string) || "" });
-      return api;
+    const basePath = (process.env.NEXT_PUBLIC_BASE_PATH as string) || "";
+    loader = new Promise<FeishuPdfApi>((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = `${basePath}/feishu-pdf/feishu-pdf.iife.js`;
+      script.async = true;
+      const cleanup = () => { script.onerror = null; script.onload = null; script.remove(); };
+      script.onerror = () => {
+        cleanup();
+        loader = null; // 失败不缓存：换网络/重试还有救
+        reject(new Error("转换引擎下载失败，请检查网络后重试。"));
+      };
+      script.onload = () => {
+        const api = (globalThis as unknown as { FeishuPdf?: FeishuPdfApi }).FeishuPdf;
+        cleanup();
+        if (!api) {
+          loader = null;
+          reject(new Error("转换引擎初始化失败，请重试。"));
+          return;
+        }
+        api.configure({ basePath });
+        resolve(api);
+      };
+      document.head.appendChild(script);
     });
   }
   return loader;
