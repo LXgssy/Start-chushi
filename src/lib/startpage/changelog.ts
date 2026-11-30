@@ -22,6 +22,18 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
     {
+    version: "8.7.180",
+    date: "2026-11-30",
+    title: "PDF 转换全程离线：语言包随包内置，不再卡「下载」",
+    channel: "shell",
+    highlights: [
+      "扫描件 OCR 的中英语言包（约 4.7 MB）随扩展包内置：转换不再需要联网下载，部分网络访问不到下载源导致的一直卡在下载的问题从根上消除",
+      "转换引擎的 OCR 核心按设备能力自动选型，本版补齐了随包变体，真机上识别不再因缺文件而失败",
+      "修复 PDF 页面渲染（页图导出与 OCR 前置渲染）在 Chrome 139 以下版本不可用的问题",
+      "转换失败时给出明确错误原因，不再只显示笼统的退出码",
+    ],
+  },
+    {
     version: "8.7.179",
     date: "2026-11-30",
     title: "修复 PDF 工具箱「一直卡在加载引擎」的问题",

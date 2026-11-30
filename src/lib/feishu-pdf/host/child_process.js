@@ -87,6 +87,11 @@ export function spawn(command, args = [], options = {}) {
         signalName = child._pendingSignal || "SIGKILL";
         code = null;
       } else {
+        // 真进程的非零退出伴着 stderr 诊断；虚拟进程的 JS 异常没有这条通道，
+        // 把异常写进虚拟 stderr——utils.run 会拿 stderr 文本当错误消息，
+        // UI/日志看到的是真实原因而不是「exited with code 1」。
+        const reason = String(error?.stack || error?.message || error || "virtual process failed");
+        child.stderr.push(Buffer.from(`virtual process error: ${reason}\n`));
         failure = error;
         code = 1;
       }

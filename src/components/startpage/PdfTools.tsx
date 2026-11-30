@@ -12,8 +12,8 @@
  * 与 v8.7.177 及之前的差别（诚实口径，UI 同步注明）：
  *   · Word/Excel/PPT → PDF 需要桌面端 LibreOffice，浏览器扩展无法运行，
  *     按用户口径「旧代码全部删掉」后不再提供；
- *   · PDF → Word/Excel/TXT/MD 扫描件自动 OCR（tesseract.js，语言包首次
- *     约 4.7 MB，从 CDN 下载后 IndexedDB 缓存、之后离线可用）；
+ *   · PDF → Word/Excel/TXT/MD 扫描件自动 OCR（tesseract.js，中英语言包
+ *     v8.7.180 起随包内置 public/tessdata/，约 4.7 MB，运行时零下载）；
  *   · 拆分/加密/解密/合并/页图命名与飞鼠桌面端逐字节同口径。
  * ============================================================ */
 
@@ -189,7 +189,7 @@ export default function PdfTools({ open, onClose }: { open: boolean; onClose: ()
     }
   }, [open]);
 
-  /* OCR 语言包下载进度（tesseract.js logger：loading language traineddata） */
+  /* OCR 加载进度（tesseract.js logger；语言包已随包内置，本地即取，通常一闪而过） */
   useEffect(() => {
     if (!open) return;
     let api: Awaited<ReturnType<typeof loadFeishuPdf>> | null = null;
@@ -572,7 +572,7 @@ export default function PdfTools({ open, onClose }: { open: boolean; onClose: ()
               )}
 
               <p className="text-[10px] font-extralight leading-relaxed text-zinc-400 dark:text-zinc-500">
-                转换引擎：飞鼠格式转换（作者 牢蜂 LaoFeng，非商业许可署名）。扫描件自动 OCR：语言包首次约 4.7 MB，下载后离线缓存。
+                转换引擎：飞鼠格式转换（作者 牢蜂 LaoFeng，非商业许可署名）。扫描件自动 OCR：中英语言包已内置，全程离线、无需联网下载。
                 {(tool === "docx" || tool === "txt" || tool === "md") && " 浏览器端无桌面版式引擎，Word 输出为飞鼠「重建可编辑文字」口径，复杂版式需对照复核。"}
               </p>
             </div>

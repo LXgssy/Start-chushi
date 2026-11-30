@@ -3,7 +3,7 @@
   "entry": "src/lib/feishu-pdf/host/entry.js",
   "output": "src/lib/feishu-pdf/feishu-pdf.bundle.js",
   "runtimeAsset": "public/feishu-pdf/feishu-pdf.iife.js",
-  "bytes": 3130396,
-  "sha256": "f1b18362af23552ed0a0a0f13db194b081262ef0f67bed1f53355b0c73619dde",
+  "bytes": 3131380,
+  "sha256": "e3e67e220a94dbaebf15c2b454685fd512db209fa74f4110cd414d11fd9885e6",
   "esbuild": "0.28.2"
 }

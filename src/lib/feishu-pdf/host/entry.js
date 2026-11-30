@@ -30,8 +30,16 @@ const { zipFiles } = zipUtil;
 const { convertImagesToPdf } = image;
 const { ResourceLimitError, LIMITS } = resourcePolicy;
 
-// pdfjs-dist 6 用了较新的 Map 方法（getOrInsertComputed，Chrome 139+/Node 24+ 才有）。
-// 旧一点的 Chrome 会在这里直接崩，给上等价 polyfill（提案 TC39 upsert，语义一致）。
+// pdfjs-dist 6 用了较新的标准库方法（Map upsert 与 Promise.try，Chrome 139+ 才有）。
+// 旧一点的 Chrome 会在这里直接崩，给上等价 polyfill（语义一致）。同一组补丁也会在
+// 构建资产时预置进 public/pdfjs/pdf.worker.min.mjs 的头部（worker 是独立脚本，见
+// scripts/feishu-assets.mjs）——OCR/页图渲染的 executeOperatorList 跑在 worker 里。
+if (typeof Promise === "function" && typeof Promise.try !== "function") {
+  Object.defineProperty(Promise, "try", {
+    value: function tryFn(fn, ...rest) { return new Promise((resolve) => { resolve(fn(...rest)); }); },
+    writable: true, configurable: true, enumerable: false
+  });
+}
 if (typeof Map === "function" && !Map.prototype.getOrInsert) {
   Object.defineProperty(Map.prototype, "getOrInsert", {
     value: function getOrInsert(key, value) { if (!this.has(key)) this.set(key, value); return this.get(key); },
@@ -44,6 +52,19 @@ if (typeof Map === "function" && !Map.prototype.getOrInsertComputed) {
     writable: true, configurable: true, enumerable: false
   });
 }
+if (typeof WeakMap === "function" && !WeakMap.prototype.getOrInsert) {
+  Object.defineProperty(WeakMap.prototype, "getOrInsert", {
+    value: function getOrInsert(key, value) { if (!this.has(key)) this.set(key, value); return this.get(key); },
+    writable: true, configurable: true, enumerable: false
+  });
+}
+if (typeof WeakMap === "function" && !WeakMap.prototype.getOrInsertComputed) {
+  Object.defineProperty(WeakMap.prototype, "getOrInsertComputed", {
+    value: function getOrInsertComputed(key, callback) { if (!this.has(key)) this.set(key, callback(key)); return this.get(key); },
+    writable: true, configurable: true, enumerable: false
+  });
+}
+
 
 let configured = false;
 

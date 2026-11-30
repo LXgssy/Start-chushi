@@ -3,9 +3,9 @@
   "files": [
     {
       "path": "pdfjs/pdf.worker.min.mjs",
-      "source": "pdfjs-dist/build/pdf.worker.min.mjs",
-      "bytes": 1271915,
-      "sha256": "1e64c8240e54735ec5913b37acd5134747799cb8c6bb3777c70adbc01232d2aa"
+      "source": "pdfjs-dist/build/pdf.worker.min.mjs + feishu polyfill 头",
+      "bytes": 1273555,
+      "sha256": "8b1db7f1b784600a10544fa52c0a25fe12ed6cd99c449cfbf1f556a211ae4b10"
     },
     {
       "path": "pdfjs/cmaps/78-EUC-H.bcmap",
@@ -1238,10 +1238,28 @@
       "sha256": "c58b46a4c796c0b8afccf77591d5b875b6896b45d402bbce8caa6f5362447b38"
     },
     {
+      "path": "ocr/tesseract-core-relaxedsimd-lstm.wasm.js",
+      "source": "tesseract.js-core/tesseract-core-relaxedsimd-lstm.wasm.js",
+      "bytes": 3905767,
+      "sha256": "861a536cf9ef8e63cb644d57bab39c388f37f7d6b6f60024b741c5f6b39a59b3"
+    },
+    {
       "path": "ocr/LICENSE-tesseractjs-core.txt",
       "source": "tesseract.js-core/LICENSE",
       "bytes": 11358,
       "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+    },
+    {
+      "path": "tessdata/chi_sim.traineddata.gz",
+      "source": "@tesseract.js-data 4.0.0_best_int（随包入库，jsdelivr 2026-11-30 快照）",
+      "bytes": 1718768,
+      "sha256": "b8a23f10c7de500891eb458a8adc9cc58ab7f242f08b7d149f5e9aea4ad5db7c"
+    },
+    {
+      "path": "tessdata/eng.traineddata.gz",
+      "source": "@tesseract.js-data 4.0.0_best_int（随包入库，jsdelivr 2026-11-30 快照）",
+      "bytes": 2952873,
+      "sha256": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91"
     }
   ],
   "versions": {
@@ -1249,5 +1267,5 @@
     "tesseract.js": "7.0.0",
     "tesseract.js-core": "7.0.0"
   },
-  "totalBytes": 8670329
+  "totalBytes": 17249377
 }

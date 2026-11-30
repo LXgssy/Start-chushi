@@ -14,8 +14,11 @@ const OUTPUT_DIR = `${RUNTIME_DIR}/converted`;
 const MAX_UPLOAD_BYTES = LIMITS.maxUploadBytes;
 const PRODUCT_EXPIRY_MS = 1000 * 60 * 60 * 24;
 
-// OCR 语言包：浏览器端不在本地，而是 tesseract.js 默认的按语言分发的 4.0.0_best_int 模型（jsdelivr，允许跨域）。
-// ocr.js 的 ocrAvailable() 会对这些路径做 fs.existsSync —— host/require-resolve.js 为它们登记了「存在」。
+// OCR 语言包：v8.7.180 起随包内置（public/tessdata/{eng,chi_sim}.traineddata.gz，4.0.0_best_int 模型，
+// 中英合计约 4.7 MB），运行时零下载。这里是不带 basePath 的站点根相对路径；真正发给 tesseract worker 的
+// URL 由 host/tesseract.js 在运行时补 basePath（TESSDATA_PATH 是模块级常量，configure() 注入 basePath 之前
+// 就已求值，不能在这里拼）。ocr.js 的 ocrAvailable() 会做 fs.existsSync —— host/require-resolve.js 为它们
+// 登记了「存在」。
 const TESSDATA_PATH = IS_NODE ? (process.env.FEISHU_TESSDATA_DIR || "/tmp/feishu-tessdata") : getTessdataUrl();
 
 const FFMPEG_PATH = "";

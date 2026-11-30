@@ -1,10 +1,12 @@
-// host/assets.js — 资源 URL：扩展内静态资源（public/ → 站点根）与 OCR 语言包 CDN。
+// host/assets.js — 资源 URL：扩展内静态资源（public/ → 站点根）。
 // basePath 由「初始」入口在运行时通过 configure() 注入（Next 的 NEXT_PUBLIC_BASE_PATH）。
-// tessdataUrl 只是「语言包来源」的标识（ocr.js 用 existsSync 探测它表示语言包可用）；
-// 实际下载路径由 tesseract.js 按语言拼接：{@tessdataUrl}/{lang}/4.0.0_best_int/{lang}.traineddata.gz
-// （4.0.0_best_int = tesseract.js 对 LSTM 引擎的默认模型，整数化 best 模型，中英文合计约 4.7 MB）。
+// tessdataUrl = OCR 语言包来源（v8.7.180 起随包内置 public/tessdata/{eng,chi_sim}.traineddata.gz，
+// tesseract.js 拼接规则：{tessdataUrl}/{lang}.traineddata.gz，gzip 自动探测解压）。
+// 4.0.0_best_int = LSTM 整数化 best 模型，中英文合计约 4.7 MB——不再运行时从 CDN 下载
+// （jsdelivr 在部分网络环境不可达，曾导致扫描件转换卡在「下载语言包」）；
+// configure({ tessdataUrl }) 仍可改指其它来源（如自建镜像）。
 let basePath = "";
-let tessdataUrl = "https://cdn.jsdelivr.net/npm/@tesseract.js-data";
+let tessdataUrl = "/tessdata";
 
 export function configureAssets(options = {}) {
   if (options.basePath !== undefined) basePath = String(options.basePath || "").replace(/\/$/, "");
