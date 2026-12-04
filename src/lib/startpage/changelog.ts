@@ -22,6 +22,18 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
     {
+    version: "8.7.181",
+    date: "2026-12-04",
+    title: "全新「初始」图标；PDF 转 Word 不再因「原生文字与 OCR 结果无法可靠对应」而中止",
+    channel: "shell",
+    highlights: [
+      "应用图标重新绘制：墨色底上一轮初日从山脊后升起，山脊映着一线极光；扩展图标、网页页签图标与站点 logo 统一换为新图",
+      "修复 PDF 转 Word 在同时带有文字和图片（或扫描底图）的页面上提示「第 N 页的原生文字与 OCR 结果无法可靠对应，已停止导出」的问题：现在可以正常导出，正文不重复、不缺失",
+      "修复 Chrome / Edge「打印为 PDF」的文档转 Word 时，表格横线被误认成分式线而导致转换中止的问题",
+      "修复 Chrome / Edge「打印为 PDF」的文档转 Word 后，个别汉字（如「大」「户」「长」）变成形近的部首字符、搜索和复制对不上的问题",
+    ],
+  },
+    {
     version: "8.7.180",
     date: "2026-11-30",
     title: "PDF 转换全程离线：语言包随包内置，不再卡「下载」",

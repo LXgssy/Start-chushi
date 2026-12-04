@@ -60,9 +60,9 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "out"
 STAGE = pathlib.Path("/tmp/ext-stage")
-REF = pathlib.Path("/tmp/ext-ref")  # v1.1.2 参考包（_locales/icons 素材源）
+REF = pathlib.Path("/tmp/ext-ref")  # v1.1.2 参考包（_locales 素材源；图标取自仓库 public/icons）
 EXT_SRC = ROOT / "extension-src"    # v8.2.0 SW/内容脚本源
-VERSION = "8.7.180"
+VERSION = "8.7.181"
 DEST = ROOT / f"download/v{VERSION}/ChuShi-NewTab-v{VERSION}.zip"
 
 if not OUT.exists() or not (OUT / "index.html").exists():
@@ -238,7 +238,7 @@ manifest = {
     "version": VERSION,
     "description": "__MSG_extDesc__",
     "default_locale": "zh_CN",
-    "icons": {"16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png"},
+    "icons": {"16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png"},
     # v8.4.4：新标签页改为壳页。v8.4.5：壳反转为本地直载（零网络路由），
     # 云端静默更新只影响后续标签页（见 ext-bg.js 更新器 / shell-bridge.js）。
     # v8.5.4 曾把覆盖页退化成跳板 nt.html（无条件跳转）→ 地址栏永远显示扩展地址，
@@ -256,6 +256,7 @@ manifest = {
         "default_title": "初始 · 快捷面板",
         "default_icon": {
             "16": "icons/icon16.png",
+            "32": "icons/icon32.png",
             "48": "icons/icon48.png",
             "128": "icons/icon128.png",
         },
@@ -404,9 +405,11 @@ manifest = {
 }
 (STAGE / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-# 4) _locales 与 icons（素材沿用 v1.1.2）+ v8.2.1 SW/内容脚本注入
+# 4) _locales（素材沿用 v1.1.2）与 icons（取自仓库 public/icons，由 public/start.svg 经 gen-app-icons.py 生成）+ v8.2.1 SW/内容脚本注入
 shutil.copytree(REF / "_locales", STAGE / "_locales", dirs_exist_ok=True)
-shutil.copytree(REF / "icons", STAGE / "icons", dirs_exist_ok=True)
+if not (ROOT / "public" / "icons" / "icon128.png").is_file():
+    sys.exit("public/icons 缺失——先运行 python3 scripts/gen-app-icons.py <仓库根目录> 生成图标")
+shutil.copytree(ROOT / "public" / "icons", STAGE / "icons", dirs_exist_ok=True)
 # v8.2.1 装配律：ext-card.js = ext-lyric.js（歌词引擎）+ ext-card.js（三态 UI）
 # 拼接——内容脚本无 importScripts；node 单测直接 require ext-lyric.js 同源码。
 _lyric = (EXT_SRC / "ext-lyric.js").read_text(encoding="utf-8")
@@ -451,7 +454,7 @@ bad = sorted(
 )
 if bad:
     sys.exit(f"保留名违规（Chromium UI 加载必拒）: {bad[:5]}")
-for must in ("manifest.json", "_locales/zh_CN/messages.json", "icons/icon128.png",
+for must in ("manifest.json", "_locales/zh_CN/messages.json", "icons/icon128.png", "icons/icon32.png",
              "index.html", "sandbox.html", "sandbox.js", "ext-bg.js", "ext-card.js",
              # v8.4.4 云端更新壳三件 + v8.4.5 快照 SW（子路径作用域）
              "shell.html", "shell-bridge.js", "shim-page.js", "cs-bridge.js", "cs-snap/sw.js",

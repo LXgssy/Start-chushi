@@ -1,5 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#0b0b0f"/>
-  <circle cx="40" cy="40" r="14" fill="none" stroke="#e8e6e3" stroke-width="2.5"/>
-  <circle cx="40" cy="40" r="3" fill="#a78bfa"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- 「初始」图标：破晓。墨色底上一轮初日从山脊后升起，山脊映着一线极光。 -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#13232b"/>
+      <stop offset=".5" stop-color="#0c0f16"/>
+      <stop offset="1" stop-color="#1c1630"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".8" cy=".12" r=".62">
+      <stop offset="0" stop-color="#7c5cff" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#7c5cff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="haze" cx=".52" cy=".56" r=".46">
+      <stop offset="0" stop-color="#ff8a3d" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sun" cx=".5" cy=".38" r=".66">
+      <stop offset="0" stop-color="#fff3c4"/>
+      <stop offset=".45" stop-color="#ffc24a"/>
+      <stop offset="1" stop-color="#ff6b3d"/>
+    </radialGradient>
+    <linearGradient id="ridge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#11151d"/>
+      <stop offset="1" stop-color="#07080c"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2dd4bf" stop-opacity=".2"/>
+      <stop offset=".34" stop-color="#5eead4"/>
+      <stop offset="1" stop-color="#34d399" stop-opacity=".4"/>
+    </linearGradient>
+    <clipPath id="tile">
+      <rect x="4" y="4" width="120" height="120" rx="30"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect x="4" y="4" width="120" height="120" fill="url(#sky)"/>
+    <rect x="4" y="4" width="120" height="120" fill="url(#glow)"/>
+    <rect x="4" y="4" width="120" height="120" fill="url(#haze)"/>
+    <circle cx="66" cy="66" r="23" fill="url(#sun)"/>
+    <path d="M4 97C18 92 30 78 44 78C56 78 58 88 68 88C78 88 84 80 96 81C108 82 116 92 124 96V124H4Z" fill="url(#ridge)"/>
+    <path d="M4 97C18 92 30 78 44 78C56 78 58 88 68 88C78 88 84 80 96 81C108 82 116 92 124 96" fill="none" stroke="url(#rim)" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <rect x="5" y="5" width="118" height="118" rx="29" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="2"/>
 </svg>

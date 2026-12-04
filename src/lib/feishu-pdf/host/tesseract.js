@@ -28,7 +28,8 @@ function resolveLangPath(raw) {
 }
 
 function toImageInput(image) {
-  if (typeof image === "string" && !URL_LIKE.test(image)) return readFileBytes(image);
+  // v8.7.181：复制一份；原缓冲区之后可能被转移（transfer）而分离，再用会报错。
+  if (typeof image === "string" && !URL_LIKE.test(image)) return readFileBytes(image).slice();
   if (image && typeof image === "object" && image.buffer && !(image instanceof Uint8Array)) {
     return new Uint8Array(image.buffer, image.byteOffset, image.byteLength);
   }

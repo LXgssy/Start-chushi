@@ -105,6 +105,8 @@ function hostPlugin(mode) {
         if (PACKAGES[id]) return { path: join(HOST, PACKAGES[id]) };
         if (id === "exceljs") return { path: join(ROOT, "node_modules/exceljs/lib/exceljs.nodejs.js") };
         if (id === "@napi-rs/canvas") return { path: join(HOST, "napi-canvas-compat.js") };
+        // v8.7.181：飞鼠 pdf-native-math.js 走带「表格横线剔除」的入口，其余飞鼠模块仍走 host/pdfjs.js。
+        if (id === "./pdfjs" && /[/\\]pdf-native-math\.js$/.test(args.importer)) return { path: join(HOST, "pdfjs-math.js") };
         if (VENDOR_RELATIVE[id]) return { path: join(HOST, VENDOR_RELATIVE[id]) };
         if (UNVENDORED[id]) return { path: id, namespace: "feishu-unvendored", pluginData: { reason: UNVENDORED[id] } };
         return null;

@@ -22,6 +22,7 @@ import ocr from "../vendor/ocr.js";
 import resourcePolicy from "../vendor/resource-policy.js";
 import conversionProgress from "../vendor/conversion-progress.js";
 import cancellation from "../vendor/conversion-cancellation.js";
+import { createNativeMerge } from "./native-text-merge.js";
 
 const { throwIfCanceled } = cancellation;
 const { withConversionProgress } = conversionProgress;
@@ -243,7 +244,9 @@ export async function convertPdfFile(request) {
           pdfAction,
           password: String(password || ""),
           splitMode: String(splitMode || "page"),
-          groupSize: String(groupSize || "1")
+          groupSize: String(groupSize || "1"),
+          // v8.7.181：原生文字层 + OCR 页面的合并策略（见 host/native-text-merge.js）。
+          ...createNativeMerge()
         }) || { warnings: [] };
       }
 

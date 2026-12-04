@@ -176,7 +176,8 @@ async function runPdftoppm(args, io) {
   if (!options.format) return { code: 99, stderr: "pdftoppm: Error: one of the options -png, -jpeg, -tiff, -mono, -gray, or -freetype must be specified\n" };
   if (!input || !prefix) return { code: 99, stderr: "pdftoppm: Error: input file and output prefix are required\n" };
   let bytes;
-  try { bytes = readFileBytes(input); } catch { return { code: 1, stderr: `I/O Error: Couldn't open file '${input}': No such file or directory.\n` }; }
+  // v8.7.181：复制一份；原缓冲区之后可能被转移（transfer）而分离，再用会报错。
+  try { bytes = readFileBytes(input).slice(); } catch { return { code: 1, stderr: `I/O Error: Couldn't open file '${input}': No such file or directory.\n` }; }
   let opened;
   try {
     opened = await openPdfDocument(bytes, options.password);

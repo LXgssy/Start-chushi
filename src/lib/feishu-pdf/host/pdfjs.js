@@ -8,6 +8,7 @@
 // 且必须在使用点内联引用：中间 const 变量不会被 esbuild 常量传播，死分支就摇不掉，
 // legacy pdf.js 的动态 import 会残留在浏览器包里（Turbopack 报 Module not found <dynamic>）。
 import { assetUrl } from "./assets.js";
+import { containsRadical, radicalMap, repairRadicals } from "./font-cmap.js";
 
 let cachedPdfjsPromise = null;
 
@@ -54,11 +55,55 @@ async function loadNodePdfjs() {
   return pdfjs;
 }
 
-export function loadPdfjs() {
-  if (!cachedPdfjsPromise) cachedPdfjsPromise = (__FEISHU_IS_NODE__ ? loadNodePdfjs() : loadBrowserPdfjs()).catch((error) => {
-    cachedPdfjsPromise = null;
-    throw error;
+// —— 部首码位还原（见 host/font-cmap.js）——
+// 包一层门面：不改 pdf.js 本体，只接管 getDocument → getPage → getTextContent 这条调用链。
+export function facade(target, overrides) {
+  return new Proxy(target, {
+    get(object, property) {
+      if (Object.prototype.hasOwnProperty.call(overrides, property)) return overrides[property];
+      const value = Reflect.get(object, property, object);
+      return typeof value === "function" ? value.bind(object) : value;
+    },
   });
+}
+
+// PDF.js 的加载任务对象：把 promise 换成「已修复文档」的 Promise（属性可写，才能覆盖）。
+export function withPromise(task, promise) {
+  Object.defineProperty(task, "promise", { value: promise, configurable: true, writable: true });
+  return task;
+}
+
+function documentWithRepairedText(pdfjs, options) {
+  const task = pdfjs.getDocument(options);
+  let mappingPromise = null;
+  const repair = async (content) => {
+    const items = content?.items || [];
+    // 页面上没有部首码位就不去解析字体；整份文档只解析一次。
+    if (!items.some((item) => typeof item?.str === "string" && containsRadical(item.str))) return content;
+    mappingPromise ||= task.promise.then((doc) => doc.getData()).then(radicalMap).catch(() => new Map());
+    const mapping = await mappingPromise;
+    if (typeof console !== "undefined" && globalThis.__FEISHU_MERGE_DEBUG__) {
+      const restored = [...mapping].filter(([, target]) => target).map(([from, to]) => `${String.fromCodePoint(from)}→${String.fromCodePoint(to)}`);
+      console.log(`[font-cmap] ${restored.length} 个部首码位可还原：${restored.join(" ")}`);
+    }
+    return mapping.size ? { ...content, items: items.map((item) => typeof item?.str === "string" && containsRadical(item.str) ? { ...item, str: repairRadicals(item.str, mapping) } : item) } : content;
+  };
+  const promise = task.promise.then((doc) => facade(doc, {
+    getPage: (number) => doc.getPage(number).then((page) => facade(page, { getTextContent: (params) => page.getTextContent(params).then(repair) })),
+  }));
+  return withPromise(task, promise);
+}
+
+export function loadPdfjs() {
+  if (!cachedPdfjsPromise) {
+    cachedPdfjsPromise = (__FEISHU_IS_NODE__ ? loadNodePdfjs() : loadBrowserPdfjs()).then((pdfjs) => ({
+      ...pdfjs,
+      getDocument: (options) => documentWithRepairedText(pdfjs, options),
+    })).catch((error) => {
+      cachedPdfjsPromise = null;
+      throw error;
+    });
+  }
   return cachedPdfjsPromise;
 }
 
