@@ -22,6 +22,15 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
     {
+    version: "8.7.184",
+    date: "2026-12-05",
+    title: "应用图标恢复为「破晓」之前的极简圆环老图标",
+    channel: "shell",
+    highlights: [
+      "应用图标恢复为更早的极简设计：墨黑圆角底上一圈细光环、中心一点品牌紫（8.7.180 及更早版本使用的老图标）；扩展图标、网页页签图标与站点 logo 统一恢复，撤回 8.7.181 起的「破晓」日出图",
+    ],
+  },
+    {
     version: "8.7.183",
     date: "2026-12-05",
     title: "应用图标恢复为 8.7.181 的「破晓」日出设计",
