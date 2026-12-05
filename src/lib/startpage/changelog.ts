@@ -22,6 +22,16 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
     {
+    version: "8.7.182",
+    date: "2026-12-05",
+    title: "应用图标重新设计：紫罗兰渐变底 + 白色粗体「初」字标",
+    channel: "shell",
+    highlights: [
+      "应用图标换成全新设计：紫罗兰渐变圆角底上一枚白色粗体「初」字标，替换 8.7.181 的日出图；扩展图标、网页页签图标与站点 logo 统一更新",
+      "字形轮廓内嵌在图标文件里，任何设备上渲染一致；16px 小尺寸下笔画依然清楚",
+    ],
+  },
+    {
     version: "8.7.181",
     date: "2026-12-04",
     title: "全新「初始」图标；PDF 转 Word 不再因「原生文字与 OCR 结果无法可靠对应」而中止",
